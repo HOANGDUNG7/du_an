@@ -1,0 +1,2 @@
+ALTER TABLE products
+    ADD COLUMN pinned_in_menu BOOLEAN NOT NULL DEFAULT FALSE;

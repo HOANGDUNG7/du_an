@@ -1,0 +1,95 @@
+server:
+  port: 8080
+  tomcat:
+    max-swallow-size: -1
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: qubix-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/novatek?createDatabaseIfNotExist=true&serverTimezone=UTC&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:123456}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none            # lược đồ do Flyway quản lý (db/migration)
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.default_batch_fetch_size: 50
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+  jackson:
+    time-zone: UTC
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+
+app:
+  # ---- Tham số nghiệp vụ (tài liệu yêu cầu mục 4.8) ----
+  shipping-fee: 30000
+  free-shipping-threshold: 500000
+  bank-transfer-deadline-hours: 24
+  near-due-hours: 3
+  default-low-stock-threshold: 5
+  password-min-length: 8
+  login-max-attempts: 5
+  login-lock-minutes: 15
+  password-reset-minutes: 30
+  # ---- Hệ thống ----
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  upload-dir: ${UPLOAD_DIR:./uploads}
+  jwt:
+    secret: ${JWT_SECRET:}            # BẮT BUỘC, tối thiểu 32 ký tự, đặt bằng biến môi trường
+    ttl-minutes: 120
+  mail:
+    enabled: ${MAIL_ENABLED:false}    # false: chỉ ghi log nội dung thư (dùng khi phát triển)
+    from: ${MAIL_FROM:no-reply@qubix.vn}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  seed:
+    admin-email: ${ADMIN_EMAIL:admin@qubix.vn}
+    admin-password: ${ADMIN_PASSWORD:}   # để trống: hệ thống tạo mật khẩu ngẫu nhiên và ghi vào log lần đầu
+    demo: ${SEED_DEMO:false}             # true: tạo tài khoản khách demo@qubix.example / Demo12345
+  # Giá trị mặc định của thông tin cửa hàng; Admin sửa được trong bảng app_settings (mục Cài đặt)
+  store:
+    name: Qubix
+    hotline: "1900 636 888"
+    email: cskh@qubix.vn
+    address: "123 Lê Lợi, Quận 1, TP. Hồ Chí Minh"
+    bank-code: "MB"
+    bank-name: "MB Bank"
+    account-number: "0987654321"
+    account-name: "CONG TY QUBIX"
+  # Tắt mặc định luồng OAuth giả lập để ngăn tạo/chiếm tài khoản không qua xác thực ID Token
+  oauth:
+    mock-enabled: ${OAUTH_MOCK_ENABLED:false}
+  # Cổng thanh toán VNPay Sandbox (đặt VNPAY_SIMULATE=false và điền VNPAY_TMN_CODE / VNPAY_HASH_SECRET để nối Sandbox thật)
+  vnpay:
+    tmn-code: ${VNPAY_TMN_CODE:QUBIXDEMO}
+    hash-secret: ${VNPAY_HASH_SECRET:QUBIX_SANDBOX_SECRET_KEY_HMAC_SHA512_DEMO}
+    pay-url: ${VNPAY_PAY_URL:https://sandbox.vnpayment.vn/paymentv2/vpcpay.html}
+    return-url: ${VNPAY_RETURN_URL:http://localhost:5173/thanh-toan/vnpay-return}
+    simulate: ${VNPAY_SIMULATE:true}
+
+logging:
+  level:
+    vn.novatek: INFO

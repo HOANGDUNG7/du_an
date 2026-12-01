@@ -1,0 +1,26 @@
+# Bien moi truong & thong tin nhay cam
+.env
+.env.local
+.env.*.local
+*.sql
+!**/db/migration/*.sql
+!**/docs/*.sql
+
+# Backend (Java / Maven / Spring Boot)
+target/
+*.jar
+*.war
+*.log
+
+# Frontend (Node / Vite)
+node_modules/
+dist/
+.vite/
+
+# IDE & He dieu hanh
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.zip

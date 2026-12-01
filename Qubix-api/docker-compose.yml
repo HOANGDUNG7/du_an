@@ -1,0 +1,16 @@
+# Chỉ để chạy MySQL khi phát triển:  docker compose up -d
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: novatek-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: novatek
+      MYSQL_DATABASE: novatek
+      TZ: UTC
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - novatek-mysql:/var/lib/mysql
+volumes:
+  novatek-mysql:
